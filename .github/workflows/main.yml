@@ -1,5 +1,6 @@
 name: Build APK
 on:
+  push:
   workflow_dispatch:
 jobs:
   build:
@@ -9,16 +10,16 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: 17
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "8.7"
-      - name: Unpack
-        run: unzip -q PadLauncher.zip
-      - name: Build debug APK
-        working-directory: PadLauncher
-        run: gradle :app:assembleDebug --no-daemon --stacktrace
+          gradle-version: 8.7
+      - name: Build MacDock
+        run: |
+          unzip -q MacDock.zip -d out
+          cd out/MacDock
+          gradle :app:assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: PadLauncher-debug-apk
-          path: PadLauncher/app/build/outputs/apk/debug/*.apk
+          name: MacDock-debug-apk
+          path: out/MacDock/app/build/outputs/apk/debug/*.apk
